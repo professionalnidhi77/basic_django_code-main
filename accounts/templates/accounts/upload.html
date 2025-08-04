@@ -1,0 +1,41 @@
+{% extends "accounts/home.html" %}
+{% block content %}
+<div class="container mt-5 pt-5">
+    {% if messages %}
+    <div class="messages mb-4">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="card shadow">
+        <div class="card-body">
+            <h2 class="card-title mb-4">Upload Document</h2>
+            
+            <form method="post" enctype="multipart/form-data" class="mb-4">
+                {% csrf_token %}
+                <div class="mb-3">
+                    {{ form.as_p }}
+                </div>
+                <button type="submit" class="btn btn-primary">Upload</button>
+                <a href="{% url 'dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+            </form>
+
+            <h3>Uploaded Files</h3>
+            <div class="list-group">
+                {% for file in files %}
+                    <a href="{{ file.file.url }}" class="list-group-item list-group-item-action">
+                        {{ file.file.name }}
+                        <small class="text-muted float-end">{{ file.uploaded_at|date:"M d, Y H:i" }}</small>
+                    </a>
+                {% empty %}
+                    <div class="list-group-item text-muted">No files uploaded yet.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
